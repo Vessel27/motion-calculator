@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Law of Motion Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fc 0%, #e8eef5 50%, #f0f4f8 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e0e7ff;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5aa0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header-text h1 {
+            font-size: 24px;
+            color: #1a202c;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 12px;
+            color: #718096;
+            margin: 0;
+        }
+
+        .info-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .info-btn:hover {
+            background: #f0f4f8;
+            border-radius: 8px;
+            color: #1e3a5f;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e7ff;
+            overflow: hidden;
+        }
+
+        .nav-item {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fc;
+        }
+
+        .nav-item.active {
+            background: #eff6ff;
+            color: #1e3a5f;
+            border-left-color: #1e3a5f;
+        }
+
+        .nav-item-icon {
+            font-size: 18px;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e7ff;
+            background: white;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 0 0 12px 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background: #f8f9fc;
+            color: #1e3a5f;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: none;
+        }
+
+        .content-area.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e7ff;
+        }
+
+        .card-header {
+            margin-bottom: 24px;
+        }
+
+        .card-header h2 {
+            font-size: 28px;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            padding: 12px 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .input-group input:disabled {
+            background: #f8f9fc;
+            color: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        /* Mode Buttons */
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 16px;
+            border: 1px solid #cbd5e0;
+            background: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .mode-btn:hover {
+            border-color: #1e3a5f;
+            background: #f0f4f8;
+        }
+
+        .mode-btn.active {
+            background: #1e3a5f;
+            color: white;
+            border-color: #1e3a5f;
+        }
+
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0eaff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .result-card.orange {
+            background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+            border-color: #fdba74;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #4a5568;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .result-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .result-card.orange .result-number {
+            color: #d97706;
+        }
+
+        .result-unit {
+            font-size: 16px;
+            color: #4a5568;
+        }
+
+        .result-formula {
+            font-size: 12px;
+            color: #718096;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Two Column Result */
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .result-item {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0eaff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .result-item.action {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .result-item.reaction {
+            background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+            border-color: #fdba74;
+        }
+
+        .result-item-label {
+            font-size: 12px;
+            color: #4a5568;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .result-item-value {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .result-item-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .result-item.reaction .result-item-number {
+            color: #d97706;
+        }
+
+        .result-item-unit {
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        /* Info Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+        }
+
+        .modal-section {
+            margin-bottom: 20px;
+        }
+
+        .modal-section h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .modal-section p {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .modal-close-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: #152d47;
+        }
+
+        /* Note Box */
+        .note-box {
+            background: #f8f9fc;
+            border-left: 4px solid #1e3a5f;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .calculator-card {
+                padding: 20px;
+            }
+
+            .card-header h2 {
+                font-size: 22px;
+            }
+
+            .result-number {
+                font-size: 28px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-title">
+                <div class="header-icon">π</div>
+                <div class="header-text">
+                    <h1>Motion Calculator</h1>
+                    <p>Newton's Laws & Kinematics</p>
+                </div>
+            </div>
+            <button class="info-btn" onclick="toggleInfo()">ℹ️</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="nav-card">
+                <button class="nav-item active" onclick="switchTab('newton1')">
+                    <span class="nav-item-icon">→</span>
+                    Newton's 1st Law
+                </button>
+                <button class="nav-item" onclick="switchTab('newton2')">
+                    <span class="nav-item-icon">F</span>
+                    Newton's 2nd Law
+                </button>
+                <button class="nav-item" onclick="switchTab('newton3')">
+                    <span class="nav-item-icon">⇄</span>
+                    Newton's 3rd Law
+                </button>
+                <button class="nav-item" onclick="switchTab('kinematics')">
+                    <span class="nav-item-icon">v</span>
+                    Kinematics
+                </button>
+                <button class="reset-btn" onclick="resetAll()">
+                    <span>↻</span>
+                    Reset All
+                </button>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main>
+            <!-- Newton's First Law -->
+            <div id="newton1" class="content-area active">
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <h2>Newton's First Law of Motion</h2>
+                        <p>An object in motion stays in motion. Momentum = Mass × Velocity</p>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="n1-mass">Mass (kg)</label>
+                            <input type="number" id="n1-mass" value="10" oninput="calculateNewton1()">
+                        </div>
+                        <div class="input-group">
+                            <label for="n1-velocity">Velocity (m/s)</label>
+                            <input type="number" id="n1-velocity" value="5" oninput="calculateNewton1()">
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Momentum</div>
+                        <div class="result-value">
+                            <span class="result-number" id="n1-result">50.00</span>
+                            <span class="result-unit">kg·m/s</span>
+                        </div>
+                        <div class="result-formula">Formula: p = m × v</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newton's Second Law -->
+            <div id="newton2" class="content-area">
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <h2>Newton's Second Law of Motion</h2>
+                        <p>Force equals mass times acceleration. F = ma</p>
+                    </div>
+
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" onclick="setNewton2Mode('force')">Solve for Force</button>
+                        <button class="mode-btn" onclick="setNewton2Mode('mass')">Solve for Mass</button>
+                        <button class="mode-btn" onclick="setNewton2Mode('acceleration')">Solve for Acceleration</button>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="n2-mass">Mass (kg)</label>
+                            <input type="number" id="n2-mass" value="10" oninput="calculateNewton2()">
+                        </div>
+                        <div class="input-group">
+                            <label for="n2-acceleration">Acceleration (m/s²)</label>
+                            <input type="number" id="n2-acceleration" value="5" oninput="calculateNewton2()">
+                        </div>
+                        <div class="input-group">
+                            <label for="n2-force">Force (N)</label>
+                            <input type="number" id="n2-force" value="50" oninput="calculateNewton2()">
+                        </div>
+                    </div>
+
+                    <div class="result-card orange">
+                        <div class="result-label">Result</div>
+                        <div class="result-value">
+                            <span class="result-number" id="n2-result">50.00</span>
+                            <span class="result-unit">N</span>
+                        </div>
+                        <div class="result-formula">Formula: F = m × a</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newton's Third Law -->
+            <div id="newton3" class="content-area">
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <h2>Newton's Third Law of Motion</h2>
+                        <p>For every action, there is an equal and opposite reaction.</p>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="n3-force">Action Force (N)</label>
+                            <input type="number" id="n3-force" value="100" oninput="calculateNewton3()">
+                        </div>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-item action">
+                            <div class="result-item-label">Action Force</div>
+                            <div class="result-item-value">
+                                <span style="font-size: 20px;">→</span>
+                                <span class="result-item-number" id="n3-action">100.00</span>
+                                <span class="result-item-unit">N</span>
+                            </div>
+                        </div>
+                        <div class="result-item reaction">
+                            <div class="result-item-label">Reaction Force</div>
+                            <div class="result-item-value">
+                                <span style="font-size: 20px;">←</span>
+                                <span class="result-item-number" id="n3-reaction">100.00</span>
+                                <span class="result-item-unit">N</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="note-box">
+                        <strong>Note:</strong> The reaction force is equal in magnitude but opposite in direction to the action force.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinematics -->
+            <div id="kinematics" class="content-area">
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <h2>Kinematics Equations</h2>
+                        <p>Calculate motion parameters: v = u + at, s = ut + ½at²</p>
+                    </div>
+
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" onclick="setKinematicsMode('velocity')">Solve for Velocity</button>
+                        <button class="mode-btn" onclick="setKinematicsMode('distance')">Solve for Distance</button>
+                        <button class="mode-btn" onclick="setKinematicsMode('time')">Solve for Time</button>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="k-initial-vel">Initial Velocity (m/s)</label>
+                            <input type="number" id="k-initial-vel" value="0" oninput="calculateKinematics()">
+                        </div>
+                        <div class="input-group">
+                            <label for="k-accel">Acceleration (m/s²)</label>
+                            <input type="number" id="k-accel" value="10" oninput="calculateKinematics()">
+                        </div>
+                        <div class="input-group">
+                            <label for="k-time">Time (s)</label>
+                            <input type="number" id="k-time" value="5" oninput="calculateKinematics()">
+                        </div>
+                        <div class="input-group">
+                            <label for="k-final-vel">Final Velocity (m/s)</label>
+                            <input type="number" id="k-final-vel" value="50" oninput="calculateKinematics()">
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Distance Traveled</div>
+                        <div class="result-value">
+                            <span class="result-number" id="k-result">125.00</span>
+                            <span class="result-unit">m</span>
+                        </div>
+                        <div class="result-formula">Formula: s = ut + ½at²</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">About This Calculator</div>
+            
+            <div class="modal-section">
+                <h4>Newton's First Law</h4>
+                <p>An object at rest stays at rest, and an object in motion stays in motion unless acted upon by a force. This calculator computes momentum (p = mv).</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Newton's Second Law</h4>
+                <p>The acceleration of an object depends on the force applied and the mass of the object (F = ma). Solve for any of the three variables.</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Newton's Third Law</h4>
+                <p>For every action, there is an equal and opposite reaction. Forces always come in pairs.</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Kinematics</h4>
+                <p>Study of motion without considering forces. Calculate velocity, distance, or time using kinematic equations.</p>
+            </div>
+
+            <button class="modal-close-btn" onclick="toggleInfo()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let newton2Mode = 'force';
+        let kinematicsMode = 'velocity';
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all content areas
+            const contentAreas = document.querySelectorAll('.content-area');
+            contentAreas.forEach(area => area.classList.remove('active'));
+
+            // Show selected content area
+            document.getElementById(tabName).classList.add('active');
+
+            // Update nav buttons
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Newton's First Law - Momentum Calculation
+        function calculateNewton1() {
+            const mass = parseFloat(document.getElementById('n1-mass').value) || 0;
+            const velocity = parseFloat(document.getElementById('n1-velocity').value) || 0;
+            const momentum = mass * velocity;
+            document.getElementById('n1-result').textContent = momentum.toFixed(2);
+        }
+
+        // Newton's Second Law - F = ma
+        function setNewton2Mode(mode) {
+            newton2Mode = mode;
+
+            // Update button states
+            const buttons = document.querySelectorAll('#newton2 .mode-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update input disabled states
+            const massInput = document.getElementById('n2-mass');
+            const accelInput = document.getElementById('n2-acceleration');
+            const forceInput = document.getElementById('n2-force');
+
+            massInput.disabled = mode === 'mass';
+            accelInput.disabled = mode === 'acceleration';
+            forceInput.disabled = mode === 'force';
+
+            calculateNewton2();
+        }
+
+        function calculateNewton2() {
+            const mass = parseFloat(document.getElementById('n2-mass').value) || 0;
+            const acceleration = parseFloat(document.getElementById('n2-acceleration').value) || 0;
+            const force = parseFloat(document.getElementById('n2-force').value) || 0;
+
+            let result;
+            if (newton2Mode === 'force') {
+                result = mass * acceleration;
+                document.getElementById('n2-force').value = result.toFixed(2);
+            } else if (newton2Mode === 'mass') {
+                result = acceleration !== 0 ? force / acceleration : 0;
+                document.getElementById('n2-mass').value = result.toFixed(2);
+            } else {
+                result = mass !== 0 ? force / mass : 0;
+                document.getElementById('n2-acceleration').value = result.toFixed(2);
+            }
+
+            document.getElementById('n2-result').textContent = (mass * acceleration).toFixed(2);
+        }
+
+        // Newton's Third Law - Action-Reaction
+        function calculateNewton3() {
+            const actionForce = parseFloat(document.getElementById('n3-force').value) || 0;
+            const reactionForce = actionForce;
+
+            document.getElementById('n3-action').textContent = actionForce.toFixed(2);
+            document.getElementById('n3-reaction').textContent = reactionForce.toFixed(2);
+        }
+
+        // Kinematics Equations
+        function setKinematicsMode(mode) {
+            kinematicsMode = mode;
+
+            // Update button states
+            const buttons = document.querySelectorAll('#kinematics .mode-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update input disabled states
+            const timeInput = document.getElementById('k-time');
+            const finalVelInput = document.getElementById('k-final-vel');
+
+            timeInput.disabled = mode === 'time';
+            finalVelInput.disabled = mode === 'velocity';
+
+            calculateKinematics();
+        }
+
+        function calculateKinematics() {
+            const initialVel = parseFloat(document.getElementById('k-initial-vel').value) || 0;
+            const accel = parseFloat(document.getElementById('k-accel').value) || 0;
+            const time = parseFloat(document.getElementById('k-time').value) || 0;
+            const finalVel = parseFloat(document.getElementById('k-final-vel').value) || 0;
+
+            let distance;
+
+            if (kinematicsMode === 'velocity') {
+                // Calculate final velocity: v = u + at
+                const calculatedFinalVel = initialVel + accel * time;
+                document.getElementById('k-final-vel').value = calculatedFinalVel.toFixed(2);
+                // Calculate distance: s = ut + 0.5at²
+                distance = initialVel * time + 0.5 * accel * time * time;
+            } else if (kinematicsMode === 'distance') {
+                // Distance is already given, calculate final velocity
+                const calculatedFinalVel = initialVel + accel * time;
+                document.getElementById('k-final-vel').value = calculatedFinalVel.toFixed(2);
+                distance = initialVel * time + 0.5 * accel * time * time;
+            } else {
+                // Solve for time: t = (v - u) / a
+                const calculatedTime = accel !== 0 ? (finalVel - initialVel) / accel : 0;
+                document.getElementById('k-time').value = calculatedTime.toFixed(2);
+                distance = initialVel * calculatedTime + 0.5 * accel * calculatedTime * calculatedTime;
+            }
+
+            document.getElementById('k-result').textContent = distance.toFixed(2);
+        }
+
+        // Reset All Values
+        function resetAll() {
+            // Newton's First Law
+            document.getElementById('n1-mass').value = 10;
+            document.getElementById('n1-velocity').value = 5;
+            calculateNewton1();
+
+            // Newton's Second Law
+            document.getElementById('n2-mass').value = 10;
+            document.getElementById('n2-acceleration').value = 5;
+            document.getElementById('n2-force').value = 50;
+            newton2Mode = 'force';
+            const n2Buttons = document.querySelectorAll('#newton2 .mode-btn');
+            n2Buttons.forEach((btn, idx) => {
+                if (idx === 0) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            calculateNewton2();
+
+            // Newton's Third Law
+            document.getElementById('n3-force').value = 100;
+            calculateNewton3();
+
+            // Kinematics
+            document.getElementById('k-initial-vel').value = 0;
+            document.getElementById('k-accel').value = 10;
+            document.getElementById('k-time').value = 5;
+            document.getElementById('k-final-vel').value = 50;
+            kinematicsMode = 'velocity';
+            const kButtons = document.querySelectorAll('#kinematics .mode-btn');
+            kButtons.forEach((btn, idx) => {
+                if (idx === 0) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            calculateKinematics();
+        }
+
+        // Modal Functions
+        function toggleInfo() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.toggle('active');
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Initialize calculations
+        calculateNewton1();
+        calculateNewton2();
+        calculateNewton3();
+        calculateKinematics();
+    </script>
+</body>
+</html>
